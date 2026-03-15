@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Edible Oil — Reddit Marketing Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --beige: #FFF7E6;
+    --pine: #00311F;
+    --pine-light: #1a4d35;
+    --gold: #C89B4A;
+    --gold-light: #e8c97a;
+    --text-body: #2a2a2a;
+    --text-muted: #5a5a5a;
+    --border: rgba(0,49,31,0.12);
+    --reddit-bg: #DAE0E6;
+    --reddit-card: #FFFFFF;
+    --reddit-orange: #FF4500;
+    --reddit-text: #1C1C1C;
+    --reddit-meta: #878A8C;
+    --reddit-border: #EDEFF1;
+    --reddit-hover: #F8F9FA;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--beige);
+    color: var(--text-body);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--pine);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,155,74,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,247,230,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cover-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 56px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .cover-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--beige);
+    max-width: 780px;
+  }
+
+  .cover-title em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+
+  .cover-subtitle {
+    margin-top: 32px;
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: rgba(255,247,230,0.65);
+    max-width: 520px;
+    line-height: 1.8;
+  }
+
+  /* ── TABLE OF CONTENTS ── */
+  .toc {
+    background: var(--beige);
+    padding: 80px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .toc-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--pine);
+    opacity: 0.5;
+    margin-bottom: 40px;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0;
+  }
+
+  .toc-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-body);
+    transition: color 0.2s;
+  }
+
+  .toc-item:hover { color: var(--pine); }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 24px;
+    padding-top: 2px;
+  }
+
+  .toc-text { font-size: 0.9rem; font-weight: 500; line-height: 1.4; }
+  .toc-desc { font-size: 0.76rem; color: var(--text-muted); font-weight: 400; margin-top: 3px; }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 80px 56px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 52px;
+  }
+
+  /* FIXED: solid, visible section number badge */
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 4px;
+    background: var(--pine);
+    color: var(--gold-light);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .section-title-group { flex: 1; }
+
+  .section-eyebrow {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    color: var(--pine);
+    line-height: 1.15;
+  }
+
+  .section-intro {
+    font-size: 1rem;
+    color: var(--text-muted);
+    max-width: 640px;
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+
+  /* ── STRATEGY STATEMENT ── */
+  .strategy-statement {
+    background: var(--pine);
+    padding: 52px 56px;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .strategy-statement::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    color: rgba(255,247,230,0.04);
+    position: absolute;
+    top: -60px; left: 30px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .strategy-statement blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    font-style: italic;
+    color: var(--beige);
+    max-width: 780px;
+    line-height: 1.5;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+
+  .strategy-statement .author {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SUBREDDIT CARDS ── */
+  .category-block { margin-bottom: 52px; }
+
+  .category-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pine);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--pine);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.7;
+  }
+
+  .cat-icon {
+    width: 20px; height: 20px;
+    background: var(--pine);
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    color: var(--beige);
+    font-weight: 700;
+    opacity: 1;
+  }
+
+  .sub-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+
+  .sub-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px 28px;
+    position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .sub-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,49,31,0.08);
+  }
+
+  .sub-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--pine);
+    border-radius: 4px 0 0 4px;
+  }
+
+  .sub-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--pine);
+    margin-bottom: 6px;
+  }
+
+  .sub-relevance {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+
+  .rel-high { background: rgba(0,49,31,0.1); color: var(--pine); }
+  .rel-very-high { background: var(--pine); color: var(--beige); }
+  .rel-medium { background: rgba(200,155,74,0.15); color: #7a5c1a; }
+
+  .sub-desc { font-size: 0.83rem; color: var(--text-muted); line-height: 1.6; }
+
+  /* ── KEYWORD CLUSTERS ── */
+  .keyword-cluster { margin-bottom: 44px; }
+
+  .cluster-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .cluster-badge {
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .badge-top { background: var(--pine); color: var(--beige); }
+  .badge-intent { background: var(--gold); color: white; }
+  .badge-brand { background: rgba(0,49,31,0.08); color: var(--pine); border: 1px solid rgba(0,49,31,0.2); }
+  .badge-competitor { background: #f5ece0; color: #7a4a1a; border: 1px solid rgba(122,74,26,0.2); }
+
+  .cluster-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--pine);
+  }
+
+  .keyword-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kw-pill {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-body);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    line-height: 1.3;
+    transition: all 0.2s;
+    cursor: default;
+  }
+
+  .kw-pill:hover {
+    background: var(--pine);
+    color: var(--beige);
+    border-color: var(--pine);
+  }
+
+  /* ── SECTION 2 — OBJECTIVE CARDS ── */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--pine);
+    border: 2px solid var(--pine);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .obj-card {
+    background: var(--beige);
+    padding: 36px 32px;
+    position: relative;
+    transition: background 0.25s;
+    cursor: default;
+  }
+
+  .obj-card:hover { background: #fffdf5; }
+
+  .obj-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .obj-numeral {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--pine);
+    opacity: 0.07;
+    position: absolute;
+    top: 16px; right: 20px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .obj-icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--pine);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .obj-label {
+    display: inline-block;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .obj-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--pine);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .obj-divider {
+    width: 32px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 16px;
+    border-radius: 1px;
+  }
+
+  .obj-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .obj-items li {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    line-height: 1.55;
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .obj-items li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 8px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION 5 — EXECUTION TRACK PANELS ── */
+  .exec-tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+
+  .exec-track {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  /* big background number */
+  .exec-track::before {
+    content: attr(data-track);
+    position: absolute;
+    bottom: -20px; right: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 9rem;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(255,247,230,0.06);
+    pointer-events: none;
+    user-select: none;
+    z-index: 0;
+  }
+
+  .track-header {
+    background: var(--pine);
+    padding: 28px 28px 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .track-eyebrow {
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .track-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--beige);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+
+  .track-sub {
+    font-size: 0.78rem;
+    color: rgba(255,247,230,0.45);
+    line-height: 1.5;
+  }
+
+  .track-body {
+    background: white;
+    padding: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .track-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .track-step:last-child { border-bottom: none; }
+
+  .step-num {
+    min-width: 44px;
+    width: 44px;
+    padding: 14px 0;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--gold);
+    border-right: 1px solid var(--border);
+    flex-shrink: 0;
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-text {
+    padding: 14px 18px;
+    font-size: 0.84rem;
+    color: var(--text-body);
+    line-height: 1.55;
+  }
+
+  /* ── CALLOUT BOX ── */
+  .callout-box {
+    background: rgba(0,49,31,0.04);
+    border-left: 3px solid var(--pine);
+    padding: 20px 24px;
+    border-radius: 0 4px 4px 0;
+    margin: 24px 0;
+  }
+
+  .callout-box p {
+    font-size: 0.9rem;
+    color: var(--pine);
+    line-height: 1.7;
+  }
+
+  .callout-box strong { font-weight: 600; }
+
+  /* ── ORNAMENTAL DIVIDER ── */
+  .ornamental-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0;
+  }
+
+  .ornamental-divider::before,
+  .ornamental-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .ornamental-divider span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--gold);
+  }
+
+  /* ═══════════════════════════════════════
+     AUTHENTIC REDDIT UI
+  ═══════════════════════════════════════ */
+
+  .reddit-wrapper {
+    background: var(--reddit-bg);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 28px;
+    font-family: -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+
+  /* Post card */
+  .reddit-post {
+    background: var(--reddit-card);
+    border: 1px solid var(--reddit-border);
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    transition: border-color 0.15s;
+  }
+
+  .reddit-post:hover { border-color: #818384; }
+
+  /* Vote column */
+  .reddit-vote-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 4px 8px 8px;
+    background: #F8F9FA;
+    min-width: 40px;
+  }
+
+  .vote-btn {
+    width: 24px; height: 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.1s;
+    border: none; background: transparent;
+  }
+
+  .vote-btn:hover { background: rgba(255,69,0,0.1); }
+  .vote-btn.down:hover { background: rgba(113,116,255,0.1); }
+
+  .vote-arrow-up {
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-bottom: 8px solid #878A8C;
+  }
+
+  .vote-arrow-down {
+    width: 0; height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 8px solid #878A8C;
+  }
+
+  .vote-count {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #1C1C1C;
+    line-height: 1;
+  }
+
+  /* Post content */
+  .reddit-post-content {
+    flex: 1;
+    padding: 8px 8px 0;
+    min-width: 0;
+  }
+
+  .reddit-post-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 0.72rem;
+    color: var(--reddit-meta);
+    margin-bottom: 8px;
+  }
+
+  .reddit-sub-link {
+    font-weight: 700;
+    color: #1C1C1C;
+    text-decoration: none;
+  }
+
+  .reddit-sub-link:hover { text-decoration: underline; color: #0079D3; }
+
+  .r-prefix { color: var(--reddit-meta); }
+
+  .reddit-user-link {
+    color: var(--reddit-meta);
+    text-decoration: none;
+  }
+
+  .reddit-user-link:hover { text-decoration: underline; }
+
+  .meta-dot { color: var(--reddit-meta); }
+
+  .post-flair {
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 2px;
+    background: #FF4500;
+    color: white;
+  }
+
+  .reddit-post-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: #1C1C1C;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    font-family: -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+
+  .reddit-post-body {
+    font-size: 0.88rem;
+    color: #1C1C1C;
+    line-height: 1.65;
+    margin-bottom: 10px;
+    font-family: -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+
+  .reddit-post-body p { margin-bottom: 10px; }
+  .reddit-post-body p:last-child { margin-bottom: 0; }
+
+  .brand-mention {
+    font-weight: 600;
+    color: #0079D3;
+    text-decoration: underline;
+    text-decoration-color: rgba(0,121,211,0.3);
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  .reddit-action-bar {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 0 4px;
+    border-top: 1px solid var(--reddit-border);
+    margin-top: 8px;
+  }
+
+  .reddit-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--reddit-meta);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s;
+    font-family: -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+
+  .reddit-action-btn:hover {
+    background: var(--reddit-border);
+    color: #1C1C1C;
+  }
+
+  .action-icon { font-size: 0.85rem; }
+
+  /* Awards */
+  .award-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #FF6314;
+    background: rgba(255,99,20,0.1);
+    border-radius: 2px;
+    padding: 2px 6px;
+    margin-left: 4px;
+  }
+
+  /* Comments thread */
+  .reddit-comments-section {
+    background: var(--reddit-card);
+    border: 1px solid var(--reddit-border);
+    border-radius: 4px;
+    margin-top: 3px;
+    overflow: hidden;
+  }
+
+  .comments-header {
+    padding: 8px 16px;
+    border-bottom: 1px solid var(--reddit-border);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--reddit-meta);
+    background: #F8F9FA;
+    display: flex;
+    gap: 12px;
+  }
+
+  .comments-sort-btn {
+    padding: 4px 8px;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: var(--reddit-border);
+    color: #1C1C1C;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .reddit-comment {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--reddit-border);
+    display: flex;
+    gap: 8px;
+  }
+
+  .reddit-comment:last-child { border-bottom: none; }
+
+  .comment-vote-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 20px;
+  }
+
+  .comment-vote-arrow-up {
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 7px solid #878A8C;
+    cursor: pointer;
+  }
+
+  .comment-vote-arrow-up:hover { border-bottom-color: var(--reddit-orange); }
+
+  .comment-vote-count {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #1C1C1C;
+  }
+
+  .comment-vote-arrow-down {
+    width: 0; height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #878A8C;
+    cursor: pointer;
+  }
+
+  .comment-vote-arrow-down:hover { border-top-color: #7193FF; }
+
+  .comment-body-col { flex: 1; min-width: 0; }
+
+  .comment-meta {
+    font-size: 0.72rem;
+    color: var(--reddit-meta);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .comment-author {
+    font-weight: 700;
+    color: #1C1C1C;
+    text-decoration: none;
+  }
+
+  .comment-author:hover { text-decoration: underline; }
+
+  .comment-flair {
+    font-size: 0.65rem;
+    font-weight: 700;
+    background: #EB2D4B;
+    color: white;
+    padding: 1px 5px;
+    border-radius: 2px;
+  }
+
+  .comment-text {
+    font-size: 0.875rem;
+    color: #1C1C1C;
+    line-height: 1.65;
+    font-family: -apple-system, BlinkMacSystemFont, 'IBM Plex Sans', sans-serif;
+  }
+
+  .comment-actions {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+
+  .comment-action-btn {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--reddit-meta);
+    background: transparent;
+    border: none;
+    padding: 4px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.1s, color 0.1s;
+  }
+
+  .comment-action-btn:hover {
+    background: var(--reddit-border);
+    color: #1C1C1C;
+  }
+
+  /* Thread connector */
+  .comment-with-thread { position: relative; }
+
+  .thread-line {
+    position: absolute;
+    left: -12px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--reddit-border);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .thread-line:hover { background: var(--reddit-orange); }
+
+  .nested-comment {
+    margin-left: 20px;
+    padding-left: 12px;
+    border-left: 2px solid var(--reddit-border);
+  }
+
+  /* Strategy annotation tag */
+  .strategy-tag {
+    display: inline-block;
+    background: rgba(0,49,31,0.06);
+    border: 1px solid rgba(0,49,31,0.15);
+    border-radius: 3px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--pine);
+    padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+
+  .post-strategy-note {
+    background: rgba(200,155,74,0.08);
+    border-top: 2px solid rgba(200,155,74,0.3);
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    color: #6a4f1a;
+    line-height: 1.6;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .post-strategy-note strong { color: #4a3010; font-weight: 600; }
+
+  @media (max-width: 768px) {
+    .cover-body, .toc, .section, .strategy-statement {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .sub-grid { grid-template-columns: 1fr; }
+    .obj-grid { grid-template-columns: 1fr; }
+    .exec-tracks { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     COVER PAGE
+════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-body">
+    <p class="cover-eyebrow">Reddit Growth Marketing Strategy</p>
+    <h1 class="cover-title">Building Trust<br/>in the <em>Right</em><br/>Communities</h1>
+    <p class="cover-subtitle">
+      A community-first approach to organic Reddit marketing for India's premium wood-pressed edible oil category — designed to earn trust before earning customers.
+    </p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TABLE OF CONTENTS
+════════════════════════════════════════════ -->
+<div class="toc">
+  <p class="toc-label">Contents</p>
+  <div class="toc-grid">
+    <a class="toc-item" href="#overview">
+      <span class="toc-num">01</span>
+      <div>
+        <div class="toc-text">Executive Overview</div>
+        <div class="toc-desc">Market context & strategic rationale</div>
+      </div>
+    </a>
+    <a class="toc-item" href="#objectives">
+      <span class="toc-num">02</span>
+      <div>
+        <div class="toc-text">Objectives</div>
+        <div class="toc-desc">Goals, KPIs, and success criteria</div>
+      </div>
+    </a>
+    <a class="toc-item" href="#subreddits">
+      <span class="toc-num">03</span>
+      <div>
+        <div class="toc-text">Target Communities</div>
+        <div class="toc-desc">Subreddit mapping & relevance analysis</div>
+      </div>
+    </a>
+    <a class="toc-item" href="#keywords">
+      <span class="toc-num">04</span>
+      <div>
+        <div class="toc-text">Keyword Strategy</div>
+        <div class="toc-desc">SEO-intent keyword clusters for Reddit</div>
+      </div>
+    </a>
+    <a class="toc-item" href="#execution">
+      <span class="toc-num">05</span>
+      <div>
+        <div class="toc-text">Execution Plan</div>
+        <div class="toc-desc">Original posts, comment strategy & tone</div>
+      </div>
+    </a>
+    <a class="toc-item" href="#samples">
+      <span class="toc-num">06</span>
+      <div>
+        <div class="toc-text">Sample Content</div>
+        <div class="toc-desc">Real post & comment wireframes</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- STRATEGY STATEMENT -->
+<div class="strategy-statement">
+  <blockquote>
+    "Reddit users distrust advertising. They trust expertise. Our strategy is to become the most knowledgeable voice in the room — and let the brand name follow naturally."
+  </blockquote>
+  <p class="author">Core Strategic Principle</p>
+</div>
+
+<!-- ══════════════════════════════════════════
+     01 — EXECUTIVE OVERVIEW
+════════════════════════════════════════════ -->
+<div class="section" id="overview">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">Background & Context</p>
+      <h2 class="section-title">Executive Overview</h2>
+      <p class="section-intro">
+        Indian consumers are in the midst of a significant dietary transition — moving away from heavily refined, chemically extracted seed oils toward traditional, unprocessed alternatives. Reddit communities are at the forefront of this conversation.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout-box">
+    <p><strong>The Opportunity:</strong> Across Indian Reddit communities — r/DesiKeto, r/Fitness_India, r/TwoXIndia, r/india — a growing, vocal segment of health-conscious consumers is actively researching, debating, and recommending cooking oils. These conversations rank highly on Google search results, making Reddit an underutilised but high-ROI channel for category education and brand discovery.</p>
+  </div>
+
+  <div class="ornamental-divider"><span>✦</span></div>
+
+  <p style="font-size:0.93rem; color:var(--text-muted); line-height:1.8; max-width:720px;">
+    The premium edible oil segment in India is driven almost entirely by word-of-mouth and peer recommendation. Consumers switching from supermarket refined oils to authentic wood-pressed (kachi ghani) variants are not responding to banner ads — they are responding to trusted voices in communities they belong to. This strategy positions the brand as that trusted voice across the most relevant Indian subreddits.
+  </p>
+</div>
+
+<!-- ══════════════════════════════════════════
+     02 — OBJECTIVES
+════════════════════════════════════════════ -->
+<div class="section" id="objectives">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">Goals & KPIs</p>
+      <h2 class="section-title">Objectives</h2>
+    </div>
+  </div>
+
+  <div class="obj-grid">
+
+    <div class="obj-card">
+      <div class="obj-numeral">01</div>
+      <div class="obj-card-top">
+        <div class="obj-icon-wrap">🎯</div>
+      </div>
+      <span class="obj-label">Goal One</span>
+      <h3 class="obj-title">Brand Awareness</h3>
+      <div class="obj-divider"></div>
+      <ul class="obj-items">
+        <li>Establish the brand as a recognisable name within 3–5 key subreddits</li>
+        <li>Achieve organic brand mentions in discussions about wood-pressed and kachi ghani oils</li>
+        <li>Build topical authority so the brand surfaces naturally in community searches</li>
+      </ul>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-numeral">02</div>
+      <div class="obj-card-top">
+        <div class="obj-icon-wrap">🔍</div>
+      </div>
+      <span class="obj-label">Goal Two</span>
+      <h3 class="obj-title">Search Visibility</h3>
+      <div class="obj-divider"></div>
+      <ul class="obj-items">
+        <li>Create keyword-targeted posts that rank in Google for high-intent queries</li>
+        <li>Target "best cooking oil for [health condition] India" type searches directly</li>
+        <li>Drive referral traffic from Reddit threads to the brand website</li>
+      </ul>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-numeral">03</div>
+      <div class="obj-card-top">
+        <div class="obj-icon-wrap">🤝</div>
+      </div>
+      <span class="obj-label">Goal Three</span>
+      <h3 class="obj-title">Community Trust</h3>
+      <div class="obj-divider"></div>
+      <ul class="obj-items">
+        <li>Position the brand voice as genuinely helpful — not promotional</li>
+        <li>Participate in existing high-traffic threads with value-first comments</li>
+        <li>Build a comment history that signals expertise, not marketing intent</li>
+      </ul>
+    </div>
+
+    <div class="obj-card">
+      <div class="obj-numeral">04</div>
+      <div class="obj-card-top">
+        <div class="obj-icon-wrap">📈</div>
+      </div>
+      <span class="obj-label">Goal Four</span>
+      <h3 class="obj-title">Demand Generation</h3>
+      <div class="obj-divider"></div>
+      <ul class="obj-items">
+        <li>Seed consideration at the exact moment of purchase research</li>
+        <li>Capture switchers moving away from refined supermarket oils</li>
+        <li>Drive first-order conversions from health-conscious, high-intent buyers</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     03 — TARGET COMMUNITIES
+════════════════════════════════════════════ -->
+<div class="section" id="subreddits">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">Community Targeting</p>
+      <h2 class="section-title">Target Subreddits</h2>
+      <p class="section-intro">
+        Subreddits organised by category. Priority is assigned based on audience health-consciousness, frequency of oil-related discussion, and potential for content to rank in Google.
+      </p>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-label"><span class="cat-icon">A</span>Culinary & Recipe Communities — Priority Tier 1</div>
+    <div class="sub-grid">
+      <div class="sub-card">
+        <div class="sub-name">r/IndianFood</div>
+        <span class="sub-relevance rel-very-high">Very High Priority</span>
+        <p class="sub-desc">Largest subreddit for Indian cuisine. Highly active discussions on traditional oils — mustard for Bengali dishes, coconut for Kerala food, ghee vs. oil, tadka smoke points. Primary destination for original posts.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/indiafood</div>
+        <span class="sub-relevance rel-high">High Priority</span>
+        <p class="sub-desc">Visual, picture-heavy community for daily home cooking. Excellent for casual engagement — asking "what oil do you use for your daily sabzi?" to seed organic discussion around authentic oil choices.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/DesiKeto</div>
+        <span class="sub-relevance rel-very-high">Very High Priority</span>
+        <p class="sub-desc">Indian Keto community where fats are the cornerstone of dietary philosophy. Users actively discuss MCT oil, ghee, cold-pressed oils, and avoiding refined seed oils. Ideal primary target.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/veganindia</div>
+        <span class="sub-relevance rel-medium">Medium Priority</span>
+        <p class="sub-desc">Plant-based cooking discussions. Users avoid ghee and butter, making them active seekers of high-quality plant-based cooking oil alternatives — a natural fit for wood-pressed groundnut or sesame oils.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-label"><span class="cat-icon">B</span>Health, Fitness & Nutrition Communities — Priority Tier 1</div>
+    <div class="sub-grid">
+      <div class="sub-card">
+        <div class="sub-name">r/Fitness_India</div>
+        <span class="sub-relevance rel-very-high">Very High Priority</span>
+        <p class="sub-desc">Primary hub for Indian fitness enthusiasts. Frequent debates on olive oil vs. ghee, PUFA content of refined seed oils, and calorie-conscious cooking. Highly receptive to clean-eating messaging. Also fertile ground for riding viral Trustified lab-testing discussions.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/DietIndia</div>
+        <span class="sub-relevance rel-high">High Priority</span>
+        <p class="sub-desc">Growing community focused on Indian diets and weight management. Directly relevant to cholesterol management, healthy fat sourcing, and dietary oil choices — excellent for health-condition-specific targeting.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-label"><span class="cat-icon">C</span>General Indian Lifestyle Communities — Priority Tier 2</div>
+    <div class="sub-grid">
+      <div class="sub-card">
+        <div class="sub-name">r/TwoXIndia</div>
+        <span class="sub-relevance rel-very-high">Very High Priority</span>
+        <p class="sub-desc">Largest community for Indian women. Very high relevance for household wellness, grocery decisions, PCOS/hormonal health discussions (where seed oil concerns are common), and family cooking transitions.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/Indiasocial</div>
+        <span class="sub-relevance rel-medium">Medium Priority</span>
+        <p class="sub-desc">Casual hangout with strong food-culture nostalgia. Content framed as "what oil did your grandmother use vs. what do you use now?" performs well and generates high organic engagement.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/india</div>
+        <span class="sub-relevance rel-medium">Medium Priority</span>
+        <p class="sub-desc">Large general community. Use for trending conversations about FMCG adulteration and food safety — topics currently gaining viral traction through channels like Trustified.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="category-block">
+    <div class="category-label"><span class="cat-icon">D</span>City & Regional Subreddits — Priority Tier 3 (Localised Seeding)</div>
+    <div class="sub-grid">
+      <div class="sub-card">
+        <div class="sub-name">r/bangalore · r/mumbai · r/delhi</div>
+        <span class="sub-relevance rel-high">Tactical Use</span>
+        <p class="sub-desc">Highly active metro communities. Effective for hyper-local queries: "where to find authentic kachi ghani oil in Bangalore?" — positioning the brand as the online answer when local sourcing is difficult.</p>
+      </div>
+      <div class="sub-card">
+        <div class="sub-name">r/chennai · r/hyderabad · r/pune · r/kolkata</div>
+        <span class="sub-relevance rel-medium">Tactical Use</span>
+        <p class="sub-desc">Regional subreddits with strong food-culture identity. Relevant for region-specific oils (coconut in Chennai, mustard in Kolkata). Use for tailored regional campaigns.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     04 — KEYWORD STRATEGY
+════════════════════════════════════════════ -->
+<div class="section" id="keywords">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">SEO & Content Targeting</p>
+      <h2 class="section-title">Keyword Strategy</h2>
+      <p class="section-intro">
+        Reddit posts consistently rank on Google's first page for conversational, research-oriented queries. By structuring post titles around high-intent keywords, each piece of content becomes a durable SEO asset long after posting.
+      </p>
+    </div>
+  </div>
+
+  <div class="keyword-cluster">
+    <div class="cluster-header">
+      <span class="cluster-badge badge-top">Top of Funnel</span>
+      <h3 class="cluster-title">Informational / Research Keywords</h3>
+    </div>
+    <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">Use as Reddit post titles. These are people researching — not yet buying. Build category authority and trust with these terms.</p>
+    <div class="keyword-pills">
+      <span class="kw-pill">best cooking oil for Indian food</span>
+      <span class="kw-pill">best cooking oil for daily use in India</span>
+      <span class="kw-pill">healthy cooking oil recommendations India</span>
+      <span class="kw-pill">which oil is best for deep frying Indian food</span>
+      <span class="kw-pill">refined oil vs cold pressed oil</span>
+      <span class="kw-pill">wood pressed vs cold pressed oil difference</span>
+      <span class="kw-pill">why are seed oils bad for health</span>
+      <span class="kw-pill">best oil for tadka / tempering</span>
+    </div>
+  </div>
+
+  <div class="ornamental-divider"><span>✦</span></div>
+
+  <div class="keyword-cluster">
+    <div class="cluster-header">
+      <span class="cluster-badge badge-intent">High Intent</span>
+      <h3 class="cluster-title">Health & Problem-Solving Keywords</h3>
+    </div>
+    <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">Highest purchase intent. Users have a specific medical or dietary condition and are willing to pay a premium for purity.</p>
+    <div class="keyword-pills">
+      <span class="kw-pill">best cooking oil for heart patients in India</span>
+      <span class="kw-pill">best oil for high cholesterol and diabetes</span>
+      <span class="kw-pill">cooking oil without palm oil mix</span>
+      <span class="kw-pill">best cooking oil for weight loss India</span>
+      <span class="kw-pill">PCOS diet best cooking oil</span>
+      <span class="kw-pill">keto friendly cooking oil India</span>
+      <span class="kw-pill">unrefined oils for gut health</span>
+    </div>
+  </div>
+
+  <div class="ornamental-divider"><span>✦</span></div>
+
+  <div class="keyword-cluster">
+    <div class="cluster-header">
+      <span class="cluster-badge badge-brand">Brand Positioning</span>
+      <h3 class="cluster-title">Purity & Process Keywords</h3>
+    </div>
+    <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">Embed naturally within post body copy — not titles. They signal the product's positioning and reinforce the category narrative.</p>
+    <div class="keyword-pills">
+      <span class="kw-pill">pure kachi ghani mustard oil online</span>
+      <span class="kw-pill">100% pure wood pressed groundnut oil</span>
+      <span class="kw-pill">mara chekku oil online</span>
+      <span class="kw-pill">lakdi ghani oil near me / online</span>
+      <span class="kw-pill">cold pressed sesame oil for cooking</span>
+      <span class="kw-pill">chemical free cooking oil India</span>
+      <span class="kw-pill">farm to table cooking oil</span>
+      <span class="kw-pill">unadulterated cooking oil brands India</span>
+    </div>
+  </div>
+
+  <div class="ornamental-divider"><span>✦</span></div>
+
+  <div class="keyword-cluster">
+    <div class="cluster-header">
+      <span class="cluster-badge badge-competitor">Switcher / Competitor</span>
+      <h3 class="cluster-title">Comparison & Switching Keywords</h3>
+    </div>
+    <p style="font-size:0.83rem; color:var(--text-muted); margin-bottom:14px; line-height:1.6;">Capture users actively seeking to switch brands. Bottom-of-funnel with strong conversion potential.</p>
+    <div class="keyword-pills">
+      <span class="kw-pill">is [supermarket brand] 100% pure?</span>
+      <span class="kw-pill">alternatives to refined sunflower oil</span>
+      <span class="kw-pill">best replacement for refined oil</span>
+      <span class="kw-pill">healthy alternative to canola oil India</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     05 — EXECUTION PLAN
+════════════════════════════════════════════ -->
+<div class="section" id="execution">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">Tactics & Operations</p>
+      <h2 class="section-title">Execution Plan</h2>
+      <p class="section-intro">
+        The strategy operates across two parallel content tracks: proactive original posts that seed discussions, and reactive comment engagement that inserts the brand into existing conversations.
+      </p>
+    </div>
+  </div>
+
+  <div class="exec-tracks">
+    <div class="exec-track" data-track="1">
+      <div class="track-header">
+        <p class="track-eyebrow">Content Track One</p>
+        <h3 class="track-name">Original Posts</h3>
+        <p class="track-sub">Seed new conversations in target subreddits</p>
+      </div>
+      <div class="track-body">
+        <div class="track-step">
+          <span class="step-num">01</span>
+          <span class="step-text">Post 2–4 times per month per priority-tier subreddit</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">02</span>
+          <span class="step-text">Use keyword-optimised titles that mirror genuine user queries</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">03</span>
+          <span class="step-text">Adopt a first-person, personal-experience narrative tone — not brand voice</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">04</span>
+          <span class="step-text">Ride subreddit-specific trends, e.g. Trustified lab-testing discussions in r/Fitness_India</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">05</span>
+          <span class="step-text">Include a story arc: problem → research journey → discovery → result</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">06</span>
+          <span class="step-text">Reference the brand naturally mid-post, never as the focal point of the headline</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">07</span>
+          <span class="step-text">Respond actively to all comments to boost algorithmic ranking</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exec-track" data-track="2">
+      <div class="track-header">
+        <p class="track-eyebrow">Content Track Two</p>
+        <h3 class="track-name">Comment Seeding</h3>
+        <p class="track-sub">Participate in high-traffic existing threads</p>
+      </div>
+      <div class="track-body">
+        <div class="track-step">
+          <span class="step-num">01</span>
+          <span class="step-text">Monitor target subreddits daily for high-traffic oil, diet, and health discussions</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">02</span>
+          <span class="step-text">Lead with genuinely useful, detailed information — always provide value before the brand mention</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">03</span>
+          <span class="step-text">Introduce the brand as one option among several, not as an advertisement</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">04</span>
+          <span class="step-text">Never post bare links — always attach context ("I personally use…", "we switched to…")</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">05</span>
+          <span class="step-text">Upvote and engage with other helpful comments to build account karma and community standing</span>
+        </div>
+        <div class="track-step">
+          <span class="step-num">06</span>
+          <span class="step-text">Vary comment accounts to avoid pattern detection by moderators</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout-box">
+    <p><strong>The Golden Rule of Reddit Marketing:</strong> Every comment and post must pass the "would a real user post this?" test. Content that reads as advertising will be downvoted, reported, and damage the brand. Content that reads as genuine experience will be upvoted, saved, and shared — acting as durable long-term organic content.</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     06 — SAMPLE CONTENT
+════════════════════════════════════════════ -->
+<div class="section" id="samples">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-group">
+      <p class="section-eyebrow">Creative Examples</p>
+      <h2 class="section-title">Sample Content</h2>
+      <p class="section-intro">
+        The following samples illustrate tone, structure, and brand integration across post and comment formats. <em>Note: "RasoiDhara" is a placeholder brand name used purely for demonstration purposes.</em>
+      </p>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────
+       SAMPLE 1: Original Post (r/DesiKeto)
+  ───────────────────────── -->
+  <span class="strategy-tag">Track 1 — Original Post · r/DesiKeto</span>
+
+  <div class="reddit-wrapper">
+    <div class="reddit-post">
+      <!-- Vote column -->
+      <div class="reddit-vote-col">
+        <button class="vote-btn"><div class="vote-arrow-up"></div></button>
+        <span class="vote-count">847</span>
+        <button class="vote-btn down"><div class="vote-arrow-down"></div></button>
+      </div>
+      <!-- Content -->
+      <div class="reddit-post-content">
+        <div class="reddit-post-meta">
+          <span class="r-prefix">r/</span><a class="reddit-sub-link" href="#">DesiKeto</a>
+          <span class="meta-dot">•</span>
+          Posted by <a class="reddit-user-link" href="#">u/desi_keto_journey</a>
+          <span class="meta-dot">•</span>
+          6 hours ago
+          <span class="award-pill">🏆 14</span>
+        </div>
+        <div class="reddit-post-title">
+          6 weeks into Desi Keto with my mom — we finally cracked the oil problem (and she's down 4.5kg)
+        </div>
+        <div class="reddit-post-body">
+          <p>Hey everyone, long-time lurker here. I just wanted to share a personal win and vent a little about how hard (but rewarding) it is to change your family's eating habits in a typical Indian household.</p>
+          <p>For context, I'm 25F and live at home with a retired military dad and a school-teacher mom. Doing keto in an Indian home is... a task. The biggest hurdle for my mom was the concept of eating fat to lose weight — we'd been conditioned for decades to use the bare minimum oil.</p>
+          <p>I went down a massive late-night internet rabbit hole trying to figure out the <strong>best cooking oil for Indian food</strong>, because making a traditional bhindi sabzi using extra virgin olive oil just tastes completely off. I needed something that could handle our high-heat cooking without breaking the bank, since we cook from scratch three times a day.</p>
+          <p>A friend who's been doing keto for over a year told me to ditch refined sunflower oils immediately and switch to traditional wood-pressed oils. She was using <span class="brand-mention">RasoiDhara</span>, so I ordered their groundnut oil for our daily sabzis and their mustard oil for dad's Sunday mutton. Honestly, the switch in ingredients has made a huge difference — food actually tastes like what my grandmother used to make.</p>
+          <p>We are 6 weeks in. Mom has dropped 4.5kg and says she hasn't felt this energetic during her school classes in years. Even my skeptical military dad secretly loves the keto chicken dishes now because the traditional oil makes it taste like old army mess food. For those who work or study full-time — what are your go-to lazy desi keto dinners when you're just too exhausted to cook a whole meal?</p>
+        </div>
+        <div class="reddit-action-bar">
+          <button class="reddit-action-btn"><span class="action-icon">💬</span> 312 Comments</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔗</span> Share</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔖</span> Save</button>
+          <button class="reddit-action-btn">• • •</button>
+        </div>
+      </div>
+    </div>
+    <div class="post-strategy-note">
+      <strong>↑ Strategic Note:</strong> Brand is mentioned mid-post as a peer recommendation — never the headline. The post rides the Desi Keto trend, delivers a personal narrative with specific outcomes (4.5kg, energetic mom, skeptical dad), and closes with an open question to maximise comments and thread longevity.
+    </div>
+  </div>
+
+  <!-- ─────────────────────────
+       SAMPLE 2: Original Post (r/Fitness_India — Trend Riding)
+  ───────────────────────── -->
+  <span class="strategy-tag">Track 1 — Trend-Riding Post · r/Fitness_India</span>
+
+  <div class="reddit-wrapper">
+    <div class="reddit-post">
+      <div class="reddit-vote-col">
+        <button class="vote-btn"><div class="vote-arrow-up"></div></button>
+        <span class="vote-count">1.2k</span>
+        <button class="vote-btn down"><div class="vote-arrow-down"></div></button>
+      </div>
+      <div class="reddit-post-content">
+        <div class="reddit-post-meta">
+          <span class="r-prefix">r/</span><a class="reddit-sub-link" href="#">Fitness_India</a>
+          <span class="meta-dot">•</span>
+          Posted by <a class="reddit-user-link" href="#">u/macro_conscious_35</a>
+          <span class="meta-dot">•</span>
+          1 day ago
+          <span class="post-flair">Food</span>
+          <span class="award-pill">🥇 28</span>
+        </div>
+        <div class="reddit-post-title">
+          Trustified ruined big FMCG brands for me. 35M trying to clean up my family's groceries — what are your trusted "clean" whole food swaps?
+        </div>
+        <div class="reddit-post-body">
+          <p>I've been following the Trustified channel to check my whey and creatine brands, but it sent me down an absolute rabbit hole regarding regular grocery adulteration in India. I live with my wife, kid, and aging parents who have the classic Indian BP and borderline diabetes combo.</p>
+          <p>The biggest shocker was the cooking fats. For years, we were buying those big plastic cans of "heart-healthy" refined sunflower/rice bran oils because the TV ads said they were light. Then I read about how they're chemically extracted using hexane and often blended with cheap palm oil.</p>
+          <p>The consensus everywhere was to ditch refined seed oils completely and go back to what our grandparents used: pure kachi ghani (wood-pressed) oils. A guy at my gym who's particular about his macros suggested I look for smaller, farm-to-table brands. I ended up ordering from <span class="brand-mention">RasoiDhara</span> for our groundnut and mustard oil — the difference in density and smell is insane. You actually need to use less of it to cook a sabzi, which makes it cost-effective too.</p>
+          <p>But fixing the cooking oil was just step one — now I'm kind of paranoid about everything else. Struggling with dairy and spices. For the guys here tracking macros and eating clean: <strong>how are you sourcing unadulterated milk and paneer in tier-1 cities? Any specific brands you trust for spices/turmeric?</strong></p>
+        </div>
+        <div class="reddit-action-bar">
+          <button class="reddit-action-btn"><span class="action-icon">💬</span> 487 Comments</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔗</span> Share</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔖</span> Save</button>
+          <button class="reddit-action-btn">• • •</button>
+        </div>
+      </div>
+    </div>
+    <div class="post-strategy-note">
+      <strong>↑ Strategic Note:</strong> Rides the viral Trustified/adulteration trend currently gaining traction in r/Fitness_India and r/india. Brand mention feels incidental — the post is really about FMCG distrust. The broader question at the end ("dairy, spices?") invites a large comment section, maximising organic reach.
+    </div>
+  </div>
+
+  <!-- ─────────────────────────
+       SAMPLE 3: Comment 1 — r/india
+  ───────────────────────── -->
+  <span class="strategy-tag">Track 2 — Comment Seeding · Example 1 · r/india</span>
+
+  <div class="reddit-wrapper">
+    <!-- Original post -->
+    <div class="reddit-post" style="margin-bottom:3px;">
+      <div class="reddit-vote-col">
+        <button class="vote-btn"><div class="vote-arrow-up"></div></button>
+        <span class="vote-count">28</span>
+        <button class="vote-btn down"><div class="vote-arrow-down"></div></button>
+      </div>
+      <div class="reddit-post-content">
+        <div class="reddit-post-meta">
+          <span class="r-prefix">r/</span><a class="reddit-sub-link" href="#">india</a>
+          <span class="meta-dot">•</span>
+          Posted by <a class="reddit-user-link" href="#">u/rachelrileyiswank</a>
+          <span class="meta-dot">•</span>
+          4 years ago
+          <span class="post-flair" style="background:#E07B39;">Food</span>
+        </div>
+        <div class="reddit-post-title">What cooking oils do you use? What cooking oil should I be using to keep my cholesterol in check?</div>
+        <div class="reddit-post-body">
+          <p>I'm a vegetarian. I've used groundnut oil and sunflower oil.</p>
+          <p>Do you have specific oils for specific foods? Do you take account health effects?</p>
+        </div>
+        <div class="reddit-action-bar">
+          <button class="reddit-action-btn"><span class="action-icon">💬</span> 64 Comments</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔗</span> Share</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔖</span> Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our reply -->
+    <div class="reddit-comments-section">
+      <div class="comments-header">
+        <span>64 comments</span>
+        <button class="comments-sort-btn">↑ Best</button>
+        <button class="comments-sort-btn" style="background:transparent; color:var(--reddit-meta);">Top</button>
+        <button class="comments-sort-btn" style="background:transparent; color:var(--reddit-meta);">New</button>
+      </div>
+      <div class="reddit-comment">
+        <div class="comment-vote-col">
+          <div class="comment-vote-arrow-up"></div>
+          <span class="comment-vote-count" style="color:#FF4500;">312</span>
+          <div class="comment-vote-arrow-down"></div>
+        </div>
+        <div class="comment-body-col">
+          <div class="comment-meta">
+            <a class="comment-author" href="#">u/clean_kitchen_india</a>
+            <span class="meta-dot">•</span>
+            <span>4 years ago</span>
+            <span class="award-pill">⭐ 4</span>
+          </div>
+          <div class="comment-text">
+            Don't stick to one oil — each has a different fat profile. I rotate between Mustard and Groundnut for daily cooking and use Ghee for tadka. The key is avoiding refined seed oils that are high in PUFA. Currently using wood-pressed oils from <span class="brand-mention">RasoiDhara</span>, they seem quite transparent about their extraction. But honestly, just using less oil overall and increasing fiber will do more for your LDL than any specific brand.
+          </div>
+          <div class="comment-actions">
+            <button class="comment-action-btn">↑ Reply</button>
+            <button class="comment-action-btn">Share</button>
+            <button class="comment-action-btn">Report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-strategy-note">
+      <strong>↑ Strategic Note:</strong> Leads with genuine, multi-layered advice — oil rotation strategy, PUFA explanation, ghee for tadka — before the brand appears as a single passing detail. The final sentence actively de-emphasises the brand in favour of broader health advice. This is what earns upvotes and makes the brand mention feel credible rather than promotional. Focusing on giving actual value-driven information, not just spamming links.
+    </div>
+  </div>
+
+  <!-- ─────────────────────────
+       SAMPLE 4: Comment 2 — r/TwoXIndia
+  ───────────────────────── -->
+  <span class="strategy-tag">Track 2 — Comment Seeding · Example 2 · r/TwoXIndia</span>
+
+  <div class="reddit-wrapper">
+    <!-- Original post -->
+    <div class="reddit-post" style="margin-bottom:3px;">
+      <div class="reddit-vote-col">
+        <button class="vote-btn"><div class="vote-arrow-up"></div></button>
+        <span class="vote-count">2.3k</span>
+        <button class="vote-btn down"><div class="vote-arrow-down"></div></button>
+      </div>
+      <div class="reddit-post-content">
+        <div class="reddit-post-meta">
+          <span class="r-prefix">r/</span><a class="reddit-sub-link" href="#">TwoXIndia</a>
+          <span class="meta-dot">•</span>
+          Posted by <a class="reddit-user-link" href="#">u/Curious_nick007</a>
+          <span class="meta-dot">•</span>
+          2 years ago
+          <span class="post-flair" style="background:#EB2D4B;">Health &amp; Fitness</span>
+          <span class="comment-flair" style="margin-left:4px; background:#6B46C1;">Woman</span>
+          <span class="award-pill">🏆 41</span>
+        </div>
+        <div class="reddit-post-title">Healthy Cooking Oil Recommendations for Indian Cuisine</div>
+        <div class="reddit-post-body">
+          <p>Hey everyone, I need some advice. My father (51) was recently diagnosed with diabetes and high cholesterol. My husband (32) is young hypertensive. I myself have had many health issues in the past.</p>
+          <p>Reflecting on this, I've realized I need to make some changes in eating habits. I used to eat a lot of junk food, and my husband was on board with that lifestyle too. But now, we're committed to switching to healthy eating.</p>
+          <p>I've already reduced my outings to once a week or less to avoid temptation and now I'm focusing on healthier cooking at home. Can anyone recommend the best cooking oils for a healthy diet, especially suitable for Indian cuisine? I'm from Madhya Pradesh currently using groundnut oil. Thanks in advance!</p>
+          <p><em>TLDR; best cooking oil for Indian kitchen, lives in MP currently using groundnut oil.</em></p>
+        </div>
+        <div class="reddit-action-bar">
+          <button class="reddit-action-btn"><span class="action-icon">💬</span> 214 Comments</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔗</span> Share</button>
+          <button class="reddit-action-btn"><span class="action-icon">🔖</span> Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our reply -->
+    <div class="reddit-comments-section">
+      <div class="comments-header">
+        <span>214 comments</span>
+        <button class="comments-sort-btn">↑ Best</button>
+        <button class="comments-sort-btn" style="background:transparent; color:var(--reddit-meta);">Top</button>
+        <button class="comments-sort-btn" style="background:transparent; color:var(--reddit-meta);">New</button>
+      </div>
+      <div class="reddit-comment">
+        <div class="comment-vote-col">
+          <div class="comment-vote-arrow-up"></div>
+          <span class="comment-vote-count" style="color:#FF4500;">1.4k</span>
+          <div class="comment-vote-arrow-down"></div>
+        </div>
+        <div class="comment-body-col">
+          <div class="comment-meta">
+            <a class="comment-author" href="#">u/homecook_wellness</a>
+            <span class="meta-dot">•</span>
+            <span>2 years ago</span>
+            <span class="award-pill">⭐ 6</span>
+          </div>
+          <div class="comment-text">
+            Dealing with family health issues is so stressful, I feel you. We made the same switch recently. Groundnut is fine, but try to source authentic wood-pressed oil. It's more expensive but you end up using 30% less because it's so thick. I personally find <span class="brand-mention">RasoiDhara</span> very reliable for purity. Also, for your father's diabetes, try swapping white rice with millets alongside the oil switch — it makes a huge difference in sugar spikes!
+          </div>
+          <div class="comment-actions">
+            <button class="comment-action-btn">↑ Reply</button>
+            <button class="comment-action-btn">Share</button>
+            <button class="comment-action-btn">Report</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-strategy-note">
+      <strong>↑ Strategic Note:</strong> Opens with empathy ("I feel you") which immediately builds rapport with the OP. The brand appears as a personal, first-hand recommendation with a specific, practical benefit — 30% less usage — that doubles as a cost justification. Ends with a bonus diabetes-specific tip (millets + oil switch) that directly addresses the OP's family situation, making the comment feel genuinely helpful rather than promotional.
+    </div>
+  </div>
+
+</div>
+<!-- end section 06 -->
+
+</body>
+</html>
